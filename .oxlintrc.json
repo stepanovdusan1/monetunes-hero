@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "unicorn", "oxc", "import", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "no-console": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "react/only-export-components": ["error", { "allowConstantExport": true }],
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+
+    // Some effects run again on purpose, such as restarting the scan's timer at every step.
+    "react/exhaustive-effect-dependencies": "off",
+    // Mistakes a canvas's `fill(path)` for an array's `fill(object)`.
+    "unicorn/no-array-fill-with-reference-type": "off",
+
+    "jsx-a11y/control-has-associated-label": ["error", { "depth": 5 }],
+    // The waveform and the volume knob are custom sliders with the full keyboard pattern.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Lists and forms catch keys that bubble up from the buttons inside them.
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    // The player dialog puts focus on Play as it opens, as the dialog pattern asks.
+    "jsx-a11y/no-autofocus": "off",
+    // The only audio is thirty-second song previews, which come without captions.
+    "jsx-a11y/media-has-caption": "off"
+  }
+}

@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Design tokens: Monetunes' own palette and type, so the rebuild can drop into their site.
+   "static" emits every token, including the metal colours that only inline styles use. */
+@theme static {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.75rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 800;
+
+  --color-canvas: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-raised: #1c1c1c;
+  --color-line: rgb(250 250 250 / 0.1);
+  --color-line-strong: rgb(250 250 250 / 0.22);
+  --color-ink: #fafafa;
+  --color-ink-muted: #b8b8b8;
+  --color-ink-faint: #8c8c8c;
+  --color-brand: #d51a36;
+  --color-brand-hover: #e62945;
+  /* Brand red lifted to 5:1 on canvas, for small red text. */
+  --color-brand-text: #f0435b;
+  --color-gold: #d9b453;
+  --color-gold-deep: #85682a;
+  --color-gold-light: #f4dc93;
+  --color-platinum: #c9ced4;
+  --color-platinum-deep: #7f858d;
+  --color-platinum-light: #f4f6f8;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-vinyl-spin: vinyl-spin 3.6s linear infinite;
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-ring-spin: ring-spin 1.4s linear infinite;
+  --animate-orbit-flow: orbit-flow 40s linear infinite;
+  --animate-node-float: node-float 3.4s ease-in-out infinite alternate;
+  --animate-equalizer: equalizer 0.9s ease-in-out infinite alternate;
+  --animate-bar-rise: bar-rise 0.8s var(--ease-out-expo) backwards;
+
+  @keyframes vinyl-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes bar-rise {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes equalizer {
+    from {
+      transform: scaleY(0.25);
+    }
+
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes ring-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* 280 is a whole number of both orbits' dash periods (14 and 10), so the loop never jumps. */
+  @keyframes orbit-flow {
+    to {
+      stroke-dashoffset: -280;
+    }
+  }
+
+  @keyframes node-float {
+    from {
+      transform: translateY(-3px);
+    }
+
+    to {
+      transform: translateY(3px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    color: var(--color-ink);
+    background-color: var(--color-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Every looping CSS animation stops for people who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Liquid glass: frosted and saturated, with a light rim that brightens where the pointer is
+   (see use-pointer-glare). The element itself must be positioned. */
+@utility glass-surface {
+  isolation: isolate;
+  background-color: rgb(16 16 16 / 0.58);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 -18px 40px -30px rgb(255 255 255 / 0.12),
+    0 30px 80px -30px rgb(0 0 0 / 0.85);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--glare-x, 50%) var(--glare-y, -60%),
+      rgb(255 255 255 / 0.55),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--color-surface);
+  }
+}
