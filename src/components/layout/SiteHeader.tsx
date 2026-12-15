@@ -93,7 +93,7 @@ export function SiteHeader() {
               <li className="relative">
                 <a
                   href={externalLinks.royaltyCalculator}
-                  className="rounded-md border border-brand/40 px-3.5 py-2 text-base font-semibold text-brand-text transition-colors hover:border-brand hover:bg-brand/10"
+                  className="rounded-md border border-brand/40 px-3.5 py-2 text-base font-semibold text-brand-text transition-colors hover:border-brand hover:bg-brand hover:text-white"
                 >
                   Free royalty calculator
                 </a>

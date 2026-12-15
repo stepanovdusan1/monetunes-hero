@@ -9,13 +9,15 @@ interface ButtonStyleOptions {
 const baseClassName =
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-200";
 
+// Every button fills on hover, so it clearly answers the pointer before it is pressed.
 const variantClassNames: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-hover",
-  outline: "border border-line-strong text-ink hover:border-ink-faint hover:bg-surface-raised",
-  quiet: "text-ink-muted hover:text-ink",
+  primary: "bg-brand text-white hover:bg-white hover:text-brand",
+  outline: "border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-canvas",
+  quiet: "text-ink-muted hover:bg-surface-raised hover:text-ink",
   // For the brand red: white on red, and red on white.
-  inverse: "bg-white text-brand hover:bg-white/90",
-  "inverse-outline": "border border-white/50 text-white hover:border-white hover:bg-white/10",
+  inverse: "bg-white text-brand hover:bg-canvas hover:text-white",
+  "inverse-outline":
+    "border border-white/50 text-white hover:border-white hover:bg-white hover:text-brand",
 };
 
 const sizeClassNames: Record<ButtonSize, string> = {

@@ -21,7 +21,6 @@
   --color-ink-muted: #b8b8b8;
   --color-ink-faint: #8c8c8c;
   --color-brand: #d51a36;
-  --color-brand-hover: #e62945;
   /* Brand red lifted to 5:1 on canvas, for small red text. */
   --color-brand-text: #f0435b;
   --color-gold: #d9b453;
@@ -109,6 +108,11 @@
   ::selection {
     color: var(--color-ink);
     background-color: var(--color-brand);
+  }
+
+  /* Tailwind leaves the arrow over buttons; the hand shows they can be pressed. */
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
   :focus-visible {

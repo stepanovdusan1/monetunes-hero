@@ -39,10 +39,10 @@ export function PreviewButton({ song, size = "regular", ...buttonProps }: Previe
       aria-pressed={isPlaying}
       aria-label={`Preview ${song.title} by ${song.artist}`}
       onClick={() => toggle(song)}
-      className={`group/preview grid shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-200 active:scale-95 ${sizeClassName.button} ${
+      className={`group/preview grid shrink-0 place-items-center rounded-full transition-[color,background-color,scale] duration-200 active:scale-95 ${sizeClassName.button} ${
         isPlaying
           ? "bg-ink text-canvas"
-          : "bg-brand text-white shadow-[0_8px_24px_-6px_--alpha(var(--color-brand)/70%)] hover:bg-brand-hover"
+          : "bg-brand text-white shadow-[0_8px_24px_-6px_--alpha(var(--color-brand)/70%)] hover:bg-white hover:text-brand"
       }`}
     >
       {isPlaying ? (
